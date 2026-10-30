@@ -1,1 +1,9 @@
-//I guess this is the main code area
+import random
+import math
+import time
+import matplotlib.pyplot as plt
+
+def generate_cities(number_of_cities)
+  cities = []
+
+  for i in range(number_of_cities):
