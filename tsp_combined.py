@@ -29,8 +29,12 @@ def get_distance(city1, city2):
 
 
 # nearest neighbor algorithm
-def nearest_neighbor(cities):
-    start_city = cities[0]
+def nearest_neighbor(cities, source_index=0):
+    if len(cities) < 2 or len(set(cities)) != len(cities):
+        raise ValueError("Use at least two distinct city coordinates.")
+    if not 0 <= source_index < len(cities):
+        raise ValueError("Starting city index is out of range.")
+    start_city = cities[source_index]
 
     current_city = start_city
 
@@ -48,6 +52,7 @@ def nearest_neighbor(cities):
 
             distance = get_distance(current_city, city)
 
+            # if distances tie, keep the first city in the list
             if distance < shortest_distance:
                 shortest_distance = distance
                 nearest_city = city
